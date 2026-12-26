@@ -892,7 +892,7 @@ function addLabelItem(m, fromBrand){
 function openLabels(){
   labelItems = labelItems.filter(function(x){ return medicines.some(function(m){ return m.id===x.id; }); });
   selected.forEach(function(m){ addLabelItem(m); });
-  document.body.classList.add('lbl-open');
+  document.body.classList.add('lbl-open'); var lv=document.getElementById('lbl-view'); if (lv) lv.scrollTop=0;
   var rec = document.getElementById('lbl-recent');
   if (rec) rec.open = labelItems.length === 0;
   renderLabelRecent(); renderLabelSearch(); renderLabelRows(); renderLabelSheet();
